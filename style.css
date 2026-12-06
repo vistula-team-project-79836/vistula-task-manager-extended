@@ -45,7 +45,8 @@ label {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   padding: 8px;
   font: inherit;
@@ -147,4 +148,46 @@ button:disabled {
 
 .empty {
   color: #59636e;
+}
+
+/* ---------- categories and filters ---------- */
+
+#category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px 0;
+}
+
+#category-list li {
+  background: #ddf4ff;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.filters label {
+  flex: 1;
+  margin-top: 0;
+}
+
+.task-category {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 1px 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: #ddf4ff;
 }

@@ -3,24 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Task Manager</title>
+  <title>Task Manager Extended</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>Task Manager</h1>
-    <p>Student ID: <span id="student-id">79836</span></p>
+    <p>Student ID: 79836 | <a href="statistics.html">Statistics</a></p>
   </header>
 
   <main>
+    <!-- Categories -->
+    <section class="card">
+      <h2>Categories</h2>
+      <ul id="category-list"></ul>
+
+      <form id="category-form" class="inline-form">
+        <input type="text" id="category-name" placeholder="New category, e.g. Sport" maxlength="50">
+        <button type="submit">Add category</button>
+      </form>
+    </section>
+
+    <!-- Add / edit task -->
     <section class="card">
       <h2 id="form-heading">Add a task</h2>
       <form id="task-form">
         <label for="task-title">Title</label>
-        <input type="text" id="task-title" name="title" required maxlength="200" placeholder="e.g. Learn Git">
+        <input type="text" id="task-title" maxlength="200" placeholder="e.g. Learn Git">
 
         <label for="task-description">Description</label>
-        <textarea id="task-description" name="description" rows="3" placeholder="Optional details"></textarea>
+        <textarea id="task-description" rows="3" placeholder="Optional details"></textarea>
+
+        <label for="task-category">Category</label>
+        <select id="task-category"></select>
 
         <div class="form-actions">
           <button type="submit" id="task-submit">Add task</button>
@@ -29,14 +44,29 @@
       </form>
     </section>
 
-    <p id="status-message" role="status" aria-live="polite"></p>
+    <p id="status-message"></p>
 
+    <!-- Task list with filters -->
     <section class="card">
       <h2>Tasks</h2>
+
+      <div class="filters">
+        <label>
+          Category
+          <select id="filter-category"></select>
+        </label>
+        <label>
+          Status
+          <select id="filter-status">
+            <option value="all">All</option>
+            <option value="incomplete">Incomplete</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+      </div>
+
       <div id="task-list"></div>
     </section>
-
-    <p><a id="contribution-link" href="contribution.html">Team Contribution page</a></p>
   </main>
 
   <script src="app.js"></script>
