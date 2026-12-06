@@ -31,7 +31,7 @@ and can be **filtered**.
 | `style.css` | styles |
 | `config.json` | public Supabase configuration (project URL and publishable key) |
 | `info.json` | student ID, application name and version |
-| `statistics.html` | statistics page (added by my partner) |
+| `statistics.html` | statistics page (added by my partner through a Pull Request) |
 | `database.sql` | SQL that creates the tables, the relationship, RLS policies and test data |
 
 ## Database structure
@@ -133,5 +133,5 @@ curl -X PATCH "https://jbcyidbavxxnxourycqh.supabase.co/rest/v1/tasks?id=eq.1" -
 
 ## Pull Requests
 
-- Partner's PR merged into my repository (statistics page): link will be added
-- My PR merged into my partner's repository: link will be added
+- Partner's PR merged into my repository (statistics page, student 79831): https://github.com/vistula-team-project-79836/vistula-task-manager-extended/pull/1
+- My PR merged into my partner's repository (statistics page, student 79836): https://github.com/vistula-team-project-79831/vistula-task-manager-extended/pull/1
