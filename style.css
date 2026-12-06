@@ -167,6 +167,10 @@ button:disabled {
   padding: 2px 10px;
 }
 
+.inline-form button {
+  white-space: nowrap;
+}
+
 .inline-form {
   display: flex;
   gap: 8px;
