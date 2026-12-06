@@ -77,7 +77,7 @@ not changed.
 
 ## REST API requests
 
-Base URL: `https://YOUR-PROJECT.supabase.co/rest/v1`
+Base URL: `https://jbcyidbavxxnxourycqh.supabase.co/rest/v1`
 
 Every request has the header `apikey: <publishable key>`.
 
@@ -98,27 +98,27 @@ Filters can be combined, for example incomplete tasks from category 1:
 ### Examples (curl)
 
 ```
-curl "https://YOUR-PROJECT.supabase.co/rest/v1/categories?select=*" -H "apikey: KEY"
+curl "https://jbcyidbavxxnxourycqh.supabase.co/rest/v1/categories?select=*" -H "apikey: KEY"
 ```
 
 ```
-curl -X POST "https://YOUR-PROJECT.supabase.co/rest/v1/categories" -H "apikey: KEY" -H "Content-Type: application/json" -H "Prefer: return=representation" -d "{\"name\":\"Sport\"}"
+curl -X POST "https://jbcyidbavxxnxourycqh.supabase.co/rest/v1/categories" -H "apikey: KEY" -H "Content-Type: application/json" -H "Prefer: return=representation" -d "{\"name\":\"Sport\"}"
 ```
 
 ```
-curl "https://YOUR-PROJECT.supabase.co/rest/v1/tasks?select=*,categories(name)" -H "apikey: KEY"
+curl "https://jbcyidbavxxnxourycqh.supabase.co/rest/v1/tasks?select=*,categories(name)" -H "apikey: KEY"
 ```
 
 ```
-curl "https://YOUR-PROJECT.supabase.co/rest/v1/tasks?category_id=eq.1" -H "apikey: KEY"
+curl "https://jbcyidbavxxnxourycqh.supabase.co/rest/v1/tasks?category_id=eq.1" -H "apikey: KEY"
 ```
 
 ```
-curl "https://YOUR-PROJECT.supabase.co/rest/v1/tasks?completed=eq.false" -H "apikey: KEY"
+curl "https://jbcyidbavxxnxourycqh.supabase.co/rest/v1/tasks?completed=eq.false" -H "apikey: KEY"
 ```
 
 ```
-curl -X PATCH "https://YOUR-PROJECT.supabase.co/rest/v1/tasks?id=eq.1" -H "apikey: KEY" -H "Content-Type: application/json" -H "Prefer: return=representation" -d "{\"category_id\":2}"
+curl -X PATCH "https://jbcyidbavxxnxourycqh.supabase.co/rest/v1/tasks?id=eq.1" -H "apikey: KEY" -H "Content-Type: application/json" -H "Prefer: return=representation" -d "{\"category_id\":2}"
 ```
 
 ## How to run
