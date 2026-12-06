@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Statistics</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
+    .stat { background: #fff; border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .stat .value { font-size: 1.8rem; font-weight: 700; }
+    .stat .label { color: #666; font-size: .9em; }
+    #category-stats { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+    #category-stats th, #category-stats td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #eee; }
+    #category-stats td:last-child, #category-stats th:last-child { text-align: right; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Task Statistics</h1>
+      <p>Implemented by student ID: <strong id="implementer-id">79831</strong></p>
+      <nav><a href="index.html">&larr; Back to Task Manager</a></nav>
+    </header>
+
+    <button id="refresh-statistics" type="button">Refresh Statistics</button>
+    <p id="status-message" role="status"></p>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="value" id="total-tasks">–</div><div class="label">Total tasks</div></div>
+      <div class="stat"><div class="value" id="completed-tasks">–</div><div class="label">Completed</div></div>
+      <div class="stat"><div class="value" id="incomplete-tasks">–</div><div class="label">Incomplete</div></div>
+      <div class="stat"><div class="value" id="completed-percentage">–</div><div class="label">Completed %</div></div>
+    </div>
+
+    <h2>Tasks per category</h2>
+    <table id="category-stats">
+      <thead><tr><th>Category</th><th>Tasks</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p><small>Last updated: <span id="last-updated">–</span></small></p>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById('status-message');
+    let config = null;
+
+    async function get(path) {
+      const res = await fetch(`${config.supabaseUrl}/rest/v1/${path}`, {
+        headers: {
+          apikey: config.supabasePublishableKey,
+          Authorization: `Bearer ${config.supabasePublishableKey}`
+        }
+      });
+      if (!res.ok) throw new Error(`GET /${path} failed (${res.status})`);
+      return res.json();
+    }
+
+    async function refreshStatistics() {
+      statusEl.textContent = 'Loading…';
+      statusEl.className = '';
+      try {
+        if (!config) config = await (await fetch('config.json', { cache: 'no-store' })).json();
+
+        const [tasks, categories] = await Promise.all([
+          get('tasks?select=id,completed,category_id'),
+          get('categories?select=id,name&order=id.asc')
+        ]);
+
+        const total = tasks.length;
+        const completed = tasks.filter(t => t.completed).length;
+        const incomplete = total - completed;
+        const percentage = total === 0 ? 0 : (completed / total) * 100;
+
+        document.getElementById('total-tasks').textContent = total;
+        document.getElementById('completed-tasks').textContent = completed;
+        document.getElementById('incomplete-tasks').textContent = incomplete;
+        document.getElementById('completed-percentage').textContent = percentage.toFixed(1) + '%';
+
+        const tbody = document.querySelector('#category-stats tbody');
+        tbody.innerHTML = '';
+        const rows = categories.map(c => [c.name, tasks.filter(t => t.category_id === c.id).length]);
+        const uncategorized = tasks.filter(t => t.category_id === null).length;
+        if (uncategorized > 0) rows.push(['No category', uncategorized]);
+        rows.forEach(([name, count]) => {
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.textContent = name;
+          const tdCount = document.createElement('td');
+          tdCount.textContent = count;
+          tr.append(tdName, tdCount);
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('last-updated').textContent = new Date().toLocaleString();
+        statusEl.textContent = 'Statistics updated.';
+        statusEl.className = 'success';
+      } catch (err) {
+        statusEl.textContent = `Could not load statistics: ${err.message}`;
+        statusEl.className = 'error';
+      }
+    }
+
+    document.getElementById('refresh-statistics').addEventListener('click', refreshStatistics);
+    refreshStatistics();
+  </script>
+</body>
+</html>
