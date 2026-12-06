@@ -1,5 +1,4 @@
 {
-  "supabaseUrl": "https://drvzsvhwasbwcjxxybvq.supabase.co",
-  "supabasePublishableKey": "sb_publishable_mM09eDo-oASf_Zk8kjnjLw_2mZ26IEV",
-  "tableName": "tasks"
+  "supabaseUrl": "https://YOUR-PROJECT.supabase.co",
+  "supabasePublishableKey": "YOUR_PUBLISHABLE_KEY"
 }
